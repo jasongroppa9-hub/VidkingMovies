@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VidkingMovies - Your Movie Streaming Site</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <h1>VidkingMovies</h1>
+        </div>
+        <nav>
+            <a href="index.html" class="active">Home</a>
+            <a href="#movies">Movies</a>
+            <a href="#trending">Trending</a>
+        </nav>
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search movies..." />
+            <button id="searchBtn">Search</button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h2>Watch Your Favorite Movies</h2>
+        <p>Stream movies and TV shows instantly. No ads, no hassle.</p>
+    </section>
+
+    <main>
+        <section id="movies" class="movies-section">
+            <h3>Movies</h3>
+            <div class="movie-grid" id="movieGrid">
+                <div class="movie-card" onclick="watchMovie(1078605, 'Weapons')">
+                    <img src="https://image.tmdb.org/t/p/w500/jg8TZ0Pxe8Y4p2qYIEKZFsVQzJy.jpg" alt="Weapons">
+                    <div class="movie-info">
+                        <h4>Weapons</h4>
+                        <span class="year">2026</span>
+                    </div>
+                </div>
+                <div class="movie-card" onclick="watchMovie(682833, 'Red Rooms')">
+                    <img src="https://image.tmdb.org/t/p/w500/crl3f61zaKCi3HSkxpYPbPYrkf3.jpg" alt="Red Rooms">
+                    <div class="movie-info">
+                        <h4>Red Rooms</h4>
+                        <span class="year">2023</span>
+                    </div>
+                </div>
+                <div class="movie-card" onclick="watchMovie(1184918, 'The Substance')">
+                    <img src="https://image.tmdb.org/t/p/w500/lqoMzCcZYEFK729d6qzt349fB4o.jpg" alt="The Substance">
+                    <div class="movie-info">
+                        <h4>The Substance</h4>
+                        <span class="year">2024</span>
+                    </div>
+                </div>
+                <div class="movie-card" onclick="watchMovie(945961, 'Alien: Romulus')">
+                    <img src="https://image.tmdb.org/t/p/w500/b33nnKl1GSFbao4l3fZDDqsMx0F.jpg" alt="Alien: Romulus">
+                    <div class="movie-info">
+                        <h4>Alien: Romulus</h4>
+                        <span class="year">2024</span>
+                    </div>
+                </div>
+                <div class="movie-card" onclick="watchMovie(1104844, 'Wicked')">
+                    <img src="https://image.tmdb.org/t/p/w500/cZRjglBPwKivj1MnFmvyPTCvqN7.jpg" alt="Wicked">
+                    <div class="movie-info">
+                        <h4>Wicked</h4>
+                        <span class="year">2024</span>
+                    </div>
+                </div>
+                <div class="movie-card" onclick="watchMovie(968544, 'Terrifier 3')">
+                    <img src="https://image.tmdb.org/t/p/w500/7NDHolBdGLlxnk3BL1KFqsGMnoB.jpg" alt="Terrifier 3">
+                    <div class="movie-info">
+                        <h4>Terrifier 3</h4>
+                        <span class="year">2024</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="trending" class="movies-section">
+            <h3>Trending Now</h3>
+            <div class="movie-grid">
+                <div class="movie-card" onclick="watchMovie(539972, 'Kraven the Hunter')">
+                    <img src="https://image.tmdb.org/t/p/w500/i49fJ1LGVacrludDQJASjSJqDZX.jpg" alt="Kraven the Hunter">
+                    <div class="movie-info">
+                        <h4>Kraven the Hunter</h4>
+                        <span class="year">2024</span>
+                    </div>
+                </div>
+                <div class="movie-card" onclick="watchMovie(1114513, 'Mufasa: The Lion King')">
+                    <img src="https://image.tmdb.org/t/p/w500/mQ5wQ4SAGT6DqpLhqA9xJ1wDzP9.jpg" alt="Mufasa: The Lion King">
+                    <div class="movie-info">
+                        <h4>Mufasa: The Lion King</h4>
+                        <span class="year">2024</span>
+                    </div>
+                </div>
+                <div class="movie-card" onclick="watchMovie(1241982, 'Moana 2')">
+                    <img src="https://image.tmdb.org/t/p/w500/yyPnoTN3VLjYzRmJkhhSEHoXFqS.jpg" alt="Moana 2">
+                    <div class="movie-info">
+                        <h4>Moana 2</h4>
+                        <span class="year">2024</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 VidkingMovies. Powered by Vidking Player.</p>
+    </footer>
+
+    <script>
+        function watchMovie(tmdbId, title) {
+            window.location.href = 'watch.html?id=' + tmdbId + '&title=' + encodeURIComponent(title);
+        }
+
+        document.getElementById('searchBtn').addEventListener('click', function() {
+            const query = document.getElementById('searchInput').value.trim();
+            if (query) {
+                alert('Search not yet implemented. Try clicking on a movie card!');
+            }
+        });
+
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                document.getElementById('searchBtn').click();
+            }
+        });
+    </script>
+</body>
+</html>
