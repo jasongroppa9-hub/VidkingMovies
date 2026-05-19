@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watch - VidkingMovies</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <h1>VidkingMovies</h1>
+        </div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="index.html#movies">Movies</a>
+            <a href="index.html#trending">Trending</a>
+        </nav>
+    </header>
+
+    <div class="watch-page">
+        <div class="watch-header">
+            <h2 id="movieTitle">Loading...</h2>
+            <a href="index.html" class="back-link">&larr; Back to Browse</a>
+        </div>
+
+        <div class="iframe-container">
+            <iframe id="vidkingPlayer" src="" allowfullscreen allow="autoplay; fullscreen"></iframe>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 VidkingMovies. Powered by Vidking Player.</p>
+    </footer>
+
+    <script>
+        function getQueryParam(name) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(name);
+        }
+
+        window.addEventListener('load', function() {
+            const tmdbId = getQueryParam('id');
+            const title = getQueryParam('title');
+
+            const playerFrame = document.getElementById('vidkingPlayer');
+            const titleEl = document.getElementById('movieTitle');
+
+            if (tmdbId && title) {
+                titleEl.textContent = title;
+                document.title = title + ' - VidkingMovies';
+                playerFrame.src = 'https://www.vidking.net/embed/movie/' + tmdbId + '?color=00d2ff&autoPlay=true';
+            } else {
+                titleEl.textContent = 'No movie selected';
+                playerFrame.src = 'about:blank';
+            }
+        });
+
+        // PostMessage listener for watch progress
+        window.addEventListener('message', function(event) {
+            try {
+                const data = JSON.parse(event.data);
+                if (data.type === 'PLAYER_EVENT') {
+                    // Save progress to localStorage
+                    const progressData = {
+                        id: data.data.id,
+                        currentTime: data.data.currentTime,
+                        duration: data.data.duration,
+                        progress: data.data.progress,
+                        timestamp: Date.now()
+                    };
+                    localStorage.setItem('watchProgress_' + progressData.id, JSON.stringify(progressData));
+                    console.log('Progress saved:', progressData);
+                }
+            } catch (e) {
+                // Ignore non-JSON messages
+            }
+        });
+    </script>
+</body>
+</html>
